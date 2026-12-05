@@ -18,8 +18,8 @@ export default function OndeEncontrar() {
           <p className={styles.chamada}>onde encontrar</p>
           <h1 className={styles.titulo}>Pertinho de você</h1>
           <p className={styles.texto}>
-            Retire na nossa loja em Contagem ou procure o freezer da Tatá em restaurantes, farmácias e
-            lanchonetes da região.
+            Retire na nossa loja em Contagem ou procure o freezer da Tatá em restaurantes, lanchonetes,
+            supermercados e sacolões da região.
           </p>
         </header>
 

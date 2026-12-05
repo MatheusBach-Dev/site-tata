@@ -1,4 +1,4 @@
-import { enderecoCompleto, loja } from "@/data/loja";
+import { enderecoCompleto, enderecoLojaGoogleMaps, loja } from "@/data/loja";
 import { formatarDistancia, linkComoChegar } from "@/lib/mapa";
 import { linkWhatsApp, mensagens } from "@/lib/whatsapp";
 import { Botao } from "../Botao";
@@ -42,7 +42,7 @@ export function CardLojaDestaque({
         <button type="button" className={styles.verNoMapa} onClick={onVerNoMapa}>
           Ver no mapa
         </button>
-        <Botao href={linkComoChegar(loja.coordenadas)} externo variante="branco" tamanho="pequeno">
+        <Botao href={linkComoChegar(enderecoLojaGoogleMaps)} externo variante="branco" tamanho="pequeno">
           Como chegar
         </Botao>
         <Botao href={linkWhatsApp(mensagens.pedido)} externo variante="zap" tamanho="pequeno">

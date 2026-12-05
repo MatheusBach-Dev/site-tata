@@ -4,11 +4,12 @@
 // Feito para continuar simples com 10, 50 ou 200 pontos.
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { enderecoCompleto, loja } from "@/data/loja";
+import { enderecoCompleto, enderecoLojaGoogleMaps, loja } from "@/data/loja";
 import { tiposPonto, type Ponto, type TipoPonto } from "@/data/pontos";
 import {
   cidadesPorEstado,
   distanciaKm,
+  enderecoParaMapa,
   filtrarPontos,
   ordenarPorDistancia,
   tiposPresentes,
@@ -36,6 +37,7 @@ const PINO_LOJA: PinoMapa = {
   posicao: [loja.coordenadas.lat, loja.coordenadas.lng],
   titulo: loja.nome,
   subtitulo: enderecoCompleto,
+  endereco: enderecoLojaGoogleMaps,
 };
 const SEM_FILTROS: Filtros = { busca: "", cidade: "", tipos: [] };
 
@@ -70,6 +72,7 @@ export function BuscadorPontos({ pontos }: { pontos: Ponto[] }) {
             posicao: [p.lat, p.lng],
             titulo: p.nome,
             subtitulo: `${p.endereco} · ${p.bairro}, ${p.cidade}/${p.estado}`,
+            endereco: enderecoParaMapa(p),
           },
         ]),
       ),

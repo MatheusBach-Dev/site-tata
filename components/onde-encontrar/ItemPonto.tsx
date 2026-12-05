@@ -1,5 +1,5 @@
 import { tiposPonto, type Ponto } from "@/data/pontos";
-import { formatarDistancia, linkComoChegar } from "@/lib/mapa";
+import { enderecoParaMapa, formatarDistancia, linkComoChegar } from "@/lib/mapa";
 import { Botao } from "../Botao";
 import { IconeTipo } from "./IconeTipo";
 import styles from "./ItemPonto.module.css";
@@ -35,7 +35,7 @@ export function ItemPonto({
         <Botao onClick={onVerNoMapa} variante="contorno" tamanho="pequeno">
           Ver no mapa
         </Botao>
-        <Botao href={linkComoChegar(ponto)} externo variante="primario" tamanho="pequeno">
+        <Botao href={linkComoChegar(enderecoParaMapa(ponto))} externo variante="primario" tamanho="pequeno">
           Como chegar
         </Botao>
       </div>
