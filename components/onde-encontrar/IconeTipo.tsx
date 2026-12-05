@@ -1,11 +1,13 @@
 import type { TipoPonto } from "@/data/pontos";
-import { IconCart, IconCoffee, IconCroissant, IconPill, IconStore, IconUtensils } from "../icons";
+import { IconBeef, IconCarrot, IconCart, IconCoffee, IconCroissant, IconPill, IconStore, IconUtensils } from "../icons";
 
 const icones = {
   restaurante: IconUtensils,
   farmacia: IconPill,
   lanchonete: IconCoffee,
-  mercadinho: IconCart,
+  supermercado: IconCart,
+  sacolao: IconCarrot,
+  acougue: IconBeef,
   padaria: IconCroissant,
   outro: IconStore,
 } satisfies Record<TipoPonto, unknown>;

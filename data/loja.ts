@@ -28,10 +28,10 @@ export const loja = {
     cidade: "Contagem/MG",
   },
 
-  // Posição da loja no mapa da página Onde Encontrar.
-  // APROXIMADAS: trocar pelas do link do Google Maps da loja
-  // (botão direito no lugar → clique nos números para copiar; o 1º é lat, o 2º é lng).
-  coordenadas: { lat: -19.9218, lng: -44.0495 },
+  // Posição do pino da loja no mapa da página Onde Encontrar (Rua Itambé, pelo OpenStreetMap).
+  // Fica na rua certa, mas não exatamente na porta. Para pôr na porta: Google Maps → botão direito
+  // no lugar → clique nos números para copiar (o 1º é lat, o 2º é lng). O "Como chegar" já usa o endereço.
+  coordenadas: { lat: -19.9454193, lng: -44.0701351 },
 
   horarios: {
     curto: "Seg a Sex 11h às 19h  •  Sábado 11h às 18h",
@@ -42,3 +42,6 @@ export const loja = {
 } as const;
 
 export const enderecoCompleto = `${loja.endereco.rua} — ${loja.endereco.bairro}, ${loja.endereco.cidade}`;
+
+/** Endereço da loja do jeito que o Google Maps entende: "Rua Itambé, 232 - Monte Castelo, Contagem - MG". */
+export const enderecoLojaGoogleMaps = `${loja.endereco.rua} - ${loja.endereco.bairro}, ${loja.endereco.cidade.replace("/", " - ")}`;
