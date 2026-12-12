@@ -65,7 +65,7 @@ export default function NossaHistoria() {
                   src={foto}
                   alt="Tatá, dona da Gostosuras da Tatá"
                   fill
-                  sizes="(max-width: 860px) 80vw, 330px"
+                  sizes="(max-width: 860px) 80vw, 400px"
                   priority
                 />
               ) : (

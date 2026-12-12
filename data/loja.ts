@@ -36,6 +36,16 @@ export const loja = {
     semana: "Segunda a sexta: 11h às 19h",
     sabado: "Sábado: 11h às 18h",
     retirada: "Seg a Sex 11h às 19h • Sáb 11h às 18h",
+    // Mesmo horário em números, para o chat do WhatsApp mostrar "Online agora" só com a loja aberta.
+    // Dia: 0 = domingo, 1 = segunda … 6 = sábado. [abre, fecha] em horas. Dia que não está aqui = fechado.
+    abertura: {
+      1: [11, 19],
+      2: [11, 19],
+      3: [11, 19],
+      4: [11, 19],
+      5: [11, 19],
+      6: [11, 18],
+    } as Partial<Record<number, readonly [number, number]>>,
   },
 } as const;
 
