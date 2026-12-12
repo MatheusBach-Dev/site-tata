@@ -54,7 +54,7 @@ Confere as funções do mapa e os dados de `data/pontos.ts` (avisa se alguma coo
 - [x] 1. Início (desktop e celular)
 - [x] 2. Sabores (lista com filtros por linha + página de cada sabor em `/sabores/<slug>`)
 - [x] 3. Nossa História
-- [x] 4. Onde Encontrar (loja + buscador de pontos de revenda com mapa; pontos ainda fictícios)
+- [x] 4. Onde Encontrar (loja + buscador com os 15 pontos de revenda da Tatá)
 - [ ] 5. Seja Revendedor
 
 As páginas que faltam mostram por enquanto a tela "Esta página ainda está no forno".

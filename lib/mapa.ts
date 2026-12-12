@@ -83,14 +83,24 @@ export function formatarDistancia(km: number): string {
   return `a ${Math.round(km)} km`;
 }
 
-/** Abre o Google Maps (app ou site) com a rota até o lugar. */
-export function linkComoChegar(c: Coordenada): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
+/** "Rua Corcovado, 538 - Novo Riacho, Contagem - MG": o endereço do jeito que o Google Maps entende. */
+export function enderecoParaMapa(p: Pick<Ponto, "endereco" | "bairro" | "cidade" | "estado">): string {
+  return `${p.endereco} - ${p.bairro}, ${p.cidade} - ${p.estado}`;
 }
 
-/** Abre o lugar no Google Maps. */
-export function linkVerNoMaps(c: Coordenada): string {
-  return `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}`;
+/** Destino para o Google Maps: o endereço escrito (o Google acha a porta certa) ou as coordenadas. */
+function destino(d: Coordenada | string): string {
+  return typeof d === "string" ? encodeURIComponent(d) : `${d.lat},${d.lng}`;
+}
+
+/** Abre o Google Maps (app ou site) com a rota até o lugar. */
+export function linkComoChegar(d: Coordenada | string): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${destino(d)}`;
+}
+
+/** Abre o lugar no Google Maps (com "nome, endereço" o Google mostra a página do estabelecimento). */
+export function linkVerNoMaps(d: Coordenada | string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${destino(d)}`;
 }
 
 /** Confere se a coordenada cai dentro do Brasil (pega número trocado ou digitado errado). */

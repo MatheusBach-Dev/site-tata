@@ -25,6 +25,8 @@ export type PinoMapa = {
   posicao: [number, number];
   titulo: string;
   subtitulo: string;
+  /** Endereço para o Google Maps ("Rua X, 10 - Bairro, Cidade - MG"). Com ele, os links acham a porta certa. */
+  endereco?: string;
 };
 
 /** Pedido para levar o mapa até um pino. `vez` muda a cada clique, então o mesmo pino pode ser pedido de novo. */
@@ -166,10 +168,10 @@ export default function Mapa({ pinos, loja, foco, onSelecionar, voce, className,
       <div className={styles.balao}>
         <strong>{p.titulo}</strong>
         <span>{p.subtitulo}</span>
-        <a href={linkComoChegar(p)} target="_blank" rel="noopener noreferrer">
+        <a href={linkComoChegar(p.endereco ?? p)} target="_blank" rel="noopener noreferrer">
           Como chegar
         </a>
-        <a href={linkVerNoMaps(p)} target="_blank" rel="noopener noreferrer">
+        <a href={linkVerNoMaps(p.endereco ? `${p.titulo}, ${p.endereco}` : p)} target="_blank" rel="noopener noreferrer">
           Ver no Google Maps
         </a>
       </div>

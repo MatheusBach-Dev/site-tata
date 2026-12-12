@@ -1,30 +1,45 @@
 // Pontos de revenda: comércios que têm o freezer da Tatá.
+// Lista enviada pela Tatá em 21/11/2026 (15 pontos).
 //
-// FICTÍCIOS: trocar pelos pontos reais da Tatá
+// Para adicionar um ponto novo, copie uma linha e troque: nome, tipo, endereço, bairro, cidade, estado,
+// lat e lng. O "Como chegar" usa o ENDEREÇO escrito (o Google acha a porta certa); a lat/lng só
+// serve para pôr o pino no mapa.
 //
-// Para cada ponto real, a Tatá manda: nome, endereço completo, o link do Google Maps e o tipo.
-//
-// Como pegar as coordenadas (lat e lng) no Google Maps do computador:
-// 1. Abra o link que a Tatá mandou (ou procure o lugar no Google Maps).
+// Como pegar a lat e a lng no Google Maps do computador:
+// 1. Procure o lugar no Google Maps.
 // 2. Clique com o botão DIREITO em cima do lugar.
 // 3. A primeira linha do menu são as coordenadas, ex.: -19.9312, -44.0536 → clique para copiar.
 // 4. O primeiro número é a lat e o segundo é a lng.
 // O `npm test` avisa se alguma coordenada estiver fora do Brasil (número trocado ou digitado errado).
+//
+// Posição dos pinos: tirada do OpenStreetMap. Onde está "(pela rua)", o pino fica na rua certa, mas
+// não exatamente na porta, porque o mapa não tem o número das casas desses bairros. Se quiser o pino
+// na porta, troque pela lat/lng do Google Maps como explicado acima.
 
-export type TipoPonto = "restaurante" | "farmacia" | "lanchonete" | "mercadinho" | "padaria" | "outro";
+export type TipoPonto =
+  | "restaurante"
+  | "lanchonete"
+  | "supermercado"
+  | "sacolao"
+  | "acougue"
+  | "farmacia"
+  | "padaria"
+  | "outro";
 
-/** Nome de cada tipo. `plural` é o texto dos filtros e dos selos da página. */
+/** Nome de cada tipo. `plural` é o texto dos filtros da página; a ordem aqui é a ordem dos filtros. */
 export const tiposPonto: Record<TipoPonto, { rotulo: string; plural: string }> = {
   restaurante: { rotulo: "Restaurante", plural: "Restaurantes" },
-  farmacia: { rotulo: "Farmácia", plural: "Farmácias" },
   lanchonete: { rotulo: "Lanchonete", plural: "Lanchonetes" },
-  mercadinho: { rotulo: "Mercadinho", plural: "Mercadinhos" },
+  supermercado: { rotulo: "Supermercado", plural: "Supermercados" },
+  sacolao: { rotulo: "Sacolão", plural: "Sacolões" },
+  acougue: { rotulo: "Açougue e frios", plural: "Açougues e frios" },
+  farmacia: { rotulo: "Farmácia", plural: "Farmácias" },
   padaria: { rotulo: "Padaria", plural: "Padarias" },
   outro: { rotulo: "Outro", plural: "Outros" },
 };
 
 export type Ponto = {
-  /** Identificador único, sem acento nem espaço. Ex.: "padaria-pao-quente-eldorado" */
+  /** Identificador único, sem acento nem espaço. Ex.: "drogaria-paulista" */
   id: string;
   /** Nome do estabelecimento */
   nome: string;
@@ -40,18 +55,23 @@ export type Ponto = {
 };
 
 export const pontos: Ponto[] = [
-  // Contagem
-  { id: "padaria-pao-quente-eldorado", nome: "Padaria Pão Quente", tipo: "padaria", endereco: "Av. João César de Oliveira, 1500", bairro: "Eldorado", cidade: "Contagem", estado: "MG", lat: -19.9395, lng: -44.0446 },
-  { id: "farmacia-bem-estar-industrial", nome: "Farmácia Bem Estar", tipo: "farmacia", endereco: "Rua Rio Comprido, 300", bairro: "Industrial", cidade: "Contagem", estado: "MG", lat: -19.9558, lng: -44.0064 },
-  { id: "lanchonete-do-ze-riacho", nome: "Lanchonete do Zé", tipo: "lanchonete", endereco: "Rua Uberaba, 85", bairro: "Riacho das Pedras", cidade: "Contagem", estado: "MG", lat: -19.9256, lng: -44.0322 },
-  { id: "mercadinho-boa-compra-inconfidentes", nome: "Mercadinho Boa Compra", tipo: "mercadinho", endereco: "Rua Joaquim Camargos, 410", bairro: "Inconfidentes", cidade: "Contagem", estado: "MG", lat: -19.9131, lng: -44.0672 },
-  { id: "restaurante-sabor-de-minas-centro-contagem", nome: "Restaurante Sabor de Minas", tipo: "restaurante", endereco: "Rua Dr. Cassiano, 120", bairro: "Centro", cidade: "Contagem", estado: "MG", lat: -19.9168, lng: -44.0832 },
-  // Belo Horizonte
-  { id: "restaurante-cantinho-mineiro-savassi", nome: "Restaurante Cantinho Mineiro", tipo: "restaurante", endereco: "Rua Pernambuco, 900", bairro: "Savassi", cidade: "Belo Horizonte", estado: "MG", lat: -19.9381, lng: -43.9352 },
-  { id: "lanchonete-sabor-caseiro-sao-jose", nome: "Lanchonete Sabor Caseiro", tipo: "lanchonete", endereco: "Rua Itaipu, 210", bairro: "São José", cidade: "Belo Horizonte", estado: "MG", lat: -19.8665, lng: -43.9746 },
-  { id: "farmacia-vida-barreiro", nome: "Farmácia Vida", tipo: "farmacia", endereco: "Av. Sinfrônio Brochado, 640", bairro: "Barreiro", cidade: "Belo Horizonte", estado: "MG", lat: -19.9763, lng: -44.0204 },
+  // Contagem — Novo Riacho
+  { id: "drogaria-paulista", nome: "Drogaria Paulista", tipo: "farmacia", endereco: "Rua Corcovado, 538", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9445504, lng: -44.0700817 }, // (pela rua)
+  { id: "tropeiro-do-zeze", nome: "Tropeiro do Zezé", tipo: "restaurante", endereco: "Rua Corcovado, 721", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9440835, lng: -44.0682537 },
+  { id: "restaurante-nosso-lar", nome: "Restaurante Nosso Lar", tipo: "restaurante", endereco: "Rua Rio Poti, 591", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9482282, lng: -44.0619883 }, // (pela rua)
+  { id: "lanchonete-sales", nome: "Lanchonete Sales (Ponto dos Frios)", tipo: "lanchonete", endereco: "Rua Rio Mantiqueira, 254", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9475119, lng: -44.0628321 }, // (pela rua)
+  { id: "sacolao-abc-frutos-da-terra", nome: "Sacolão ABC Frutos da Terra", tipo: "sacolao", endereco: "Av. Canta Galo, 120", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9461417, lng: -44.0638451 }, // (pela rua)
+  { id: "frios-mantiqueira", nome: "Frios Mantiqueira", tipo: "acougue", endereco: "Rua Rio Mantiqueira, 557", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9475119, lng: -44.0628321 }, // (pela rua)
+  { id: "supermercado-verde-amarelo", nome: "Supermercado Verde Amarelo", tipo: "supermercado", endereco: "Rua Rio Mantiqueira, 569", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9475119, lng: -44.0628321 }, // (pela rua)
+  { id: "restaurante-cantina-paulista", nome: "Restaurante Cantina Paulista", tipo: "restaurante", endereco: "Av. Colúmbia, 540", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9511921, lng: -44.0680043 },
+  { id: "churrascaria-carretao-trevo", nome: "Churrascaria Carretão Trevo", tipo: "restaurante", endereco: "Av. Colúmbia, 960", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG", lat: -19.9583778, lng: -44.0651341 },
+  // Contagem — outros bairros
+  { id: "hiper-sacolao-eldorado", nome: "Hiper Sacolão Eldorado", tipo: "sacolao", endereco: "Rua Damas Ribeiro, 671 – Loja 06", bairro: "Eldorado", cidade: "Contagem", estado: "MG", lat: -19.9324699, lng: -44.0358259 }, // (pela rua)
+  { id: "acougue-do-dalmo", nome: "Açougue do Dalmo", tipo: "acougue", endereco: "Rua Acilino Diniz Moreira, 152", bairro: "Fonte Grande", cidade: "Contagem", estado: "MG", lat: -19.9227498, lng: -44.0839978 }, // (pela rua)
+  { id: "mauricinho-do-sanduiche", nome: "Mauricinho do Sanduíche", tipo: "lanchonete", endereco: "Av. Prefeito Gil Diniz, 38", bairro: "Arcádia", cidade: "Contagem", estado: "MG", lat: -19.9164408, lng: -44.0834754 }, // (pela rua)
+  { id: "supermercado-tradicao", nome: "Supermercado Tradição", tipo: "supermercado", endereco: "Rua José Paulino de Oliveira Leôncio, 42", bairro: "Bernardo Monteiro", cidade: "Contagem", estado: "MG", lat: -19.9316723, lng: -44.0834736 }, // (pela rua)
   // Betim
-  { id: "mercadinho-bom-preco-centro-betim", nome: "Mercadinho Bom Preço", tipo: "mercadinho", endereco: "Rua do Rosário, 55", bairro: "Centro", cidade: "Betim", estado: "MG", lat: -19.9678, lng: -44.1984 },
-  // Outro estado
-  { id: "emporio-doce-vida-vila-mariana", nome: "Empório Doce Vida", tipo: "outro", endereco: "Rua Domingos de Morais, 1200", bairro: "Vila Mariana", cidade: "São Paulo", estado: "SP", lat: -23.5893, lng: -46.6345 },
+  { id: "restaurante-e-lanchonete-inspev", nome: "Restaurante e Lanchonete Inspev", tipo: "restaurante", endereco: "Rua Gracyra Resse de Gouvêia, 100", bairro: "Jardim Piemonte", cidade: "Betim", estado: "MG", lat: -19.9551904, lng: -44.0683964 }, // (pela rua)
+  // Sarzedo
+  { id: "hamburgueria-trem-de-doido", nome: "Hamburgueria Trem de Doido", tipo: "lanchonete", endereco: "Av. João Pinheiro, 107", bairro: "Brasília", cidade: "Sarzedo", estado: "MG", lat: -20.046173, lng: -44.1342388 }, // (pela rua)
 ];

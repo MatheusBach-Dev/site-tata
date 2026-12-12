@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Ponto } from "@/data/pontos";
 import {
   cidadesPorEstado,
+  enderecoParaMapa,
   distanciaKm,
   filtrarPontos,
   formatarDistancia,
@@ -38,6 +39,23 @@ describe("textos e links", () => {
     );
     expect(linkVerNoMaps({ lat: -19.9, lng: -44.05 })).toBe(
       "https://www.google.com/maps/search/?api=1&query=-19.9,-44.05",
+    );
+  });
+});
+
+describe("links pelo endereço escrito (o Google acha a porta certa)", () => {
+  it("enderecoParaMapa junta rua, bairro, cidade e estado", () => {
+    expect(enderecoParaMapa({ endereco: "Rua Corcovado, 538", bairro: "Novo Riacho", cidade: "Contagem", estado: "MG" })).toBe(
+      "Rua Corcovado, 538 - Novo Riacho, Contagem - MG",
+    );
+  });
+
+  it("Como chegar e Ver no Google Maps aceitam o endereço escrito", () => {
+    expect(linkComoChegar("Rua Corcovado, 538 - Novo Riacho, Contagem - MG")).toBe(
+      "https://www.google.com/maps/dir/?api=1&destination=Rua%20Corcovado%2C%20538%20-%20Novo%20Riacho%2C%20Contagem%20-%20MG",
+    );
+    expect(linkVerNoMaps("Drogaria Paulista, Rua Corcovado, 538 - Novo Riacho, Contagem - MG")).toBe(
+      "https://www.google.com/maps/search/?api=1&query=Drogaria%20Paulista%2C%20Rua%20Corcovado%2C%20538%20-%20Novo%20Riacho%2C%20Contagem%20-%20MG",
     );
   });
 });
