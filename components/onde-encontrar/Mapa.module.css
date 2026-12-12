@@ -65,6 +65,16 @@
 }
 
 /* "Você está aqui" */
+/* Área onde a pessoa pode estar (margem de erro do aparelho) */
+.voceArea {
+  fill: var(--rosa);
+  fill-opacity: 0.1;
+  stroke: var(--rosa);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
 .voce {
   fill: var(--rosa);
   fill-opacity: 0.9;

@@ -11,6 +11,7 @@ import {
   ordenarPorDistancia,
   semAcento,
 } from "./mapa";
+import { formatarPrecisao } from "./mapa";
 
 // Lista de teste: duas "Santa Luzia" em estados diferentes e um bairro com acento.
 const lista: Ponto[] = [
@@ -147,5 +148,16 @@ describe("escala: 200 pontos", () => {
       .flatMap((g) => g.cidades)
       .reduce((soma, c) => soma + c.quantidade, 0);
     expect(total).toBe(200);
+  });
+});
+
+describe("formatarPrecisao", () => {
+  it("metros arredondados de 50 em 50 abaixo de 1 km", () => {
+    expect(formatarPrecisao(430)).toBe("450 m");
+    expect(formatarPrecisao(120)).toBe("100 m");
+  });
+  it("km com uma casa a partir de 1 km", () => {
+    expect(formatarPrecisao(2200)).toBe("2,2 km");
+    expect(formatarPrecisao(1000)).toBe("1 km");
   });
 });

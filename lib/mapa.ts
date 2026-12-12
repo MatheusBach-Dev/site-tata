@@ -83,6 +83,12 @@ export function formatarDistancia(km: number): string {
   return `a ${Math.round(km)} km`;
 }
 
+/** Margem de erro da localização do aparelho, em texto: 430 → "450 m", 2200 → "2,2 km". */
+export function formatarPrecisao(metros: number): string {
+  if (metros < 1000) return `${Math.max(50, Math.round(metros / 50) * 50)} m`;
+  return `${(metros / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km`;
+}
+
 /** "Rua Corcovado, 538 - Novo Riacho, Contagem - MG": o endereço do jeito que o Google Maps entende. */
 export function enderecoParaMapa(p: Pick<Ponto, "endereco" | "bairro" | "cidade" | "estado">): string {
   return `${p.endereco} - ${p.bairro}, ${p.cidade} - ${p.estado}`;
