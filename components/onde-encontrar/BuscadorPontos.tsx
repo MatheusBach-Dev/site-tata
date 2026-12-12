@@ -15,6 +15,7 @@ import {
   tiposPresentes,
   type Coordenada,
   type Filtros,
+  formatarPrecisao,
 } from "@/lib/mapa";
 import { linkWhatsApp, mensagens } from "@/lib/whatsapp";
 import { Botao } from "../Botao";
@@ -41,7 +42,13 @@ const PINO_LOJA: PinoMapa = {
 };
 const SEM_FILTROS: Filtros = { busca: "", cidade: "", tipos: [] };
 
-type Localizacao = { estado: "inativo" | "buscando" | "erro" } | { estado: "ok"; coords: Coordenada };
+// precisaoM: margem de erro que o próprio aparelho informa, em metros (no computador costuma ser de km).
+type Localizacao =
+  | { estado: "inativo" | "buscando" | "erro" }
+  | { estado: "ok"; coords: Coordenada; precisaoM: number };
+
+// Acima disso a localização é avisada como aproximada.
+const PRECISAO_ACEITAVEL_M = 300;
 
 export function BuscadorPontos({ pontos }: { pontos: Ponto[] }) {
   const [filtros, setFiltros] = useState<Filtros>(SEM_FILTROS);
@@ -125,11 +132,16 @@ export function BuscadorPontos({ pontos }: { pontos: Ponto[] }) {
     esperaLocalizacao.current = setTimeout(() => terminar({ estado: "erro" }), ESPERA_LOCALIZACAO_MS);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        terminar({ estado: "ok", coords: { lat: pos.coords.latitude, lng: pos.coords.longitude } });
+        terminar({
+          estado: "ok",
+          coords: { lat: pos.coords.latitude, lng: pos.coords.longitude },
+          precisaoM: pos.coords.accuracy,
+        });
         setLimite(POR_PAGINA);
       },
       () => terminar({ estado: "erro" }),
-      { timeout: ESPERA_LOCALIZACAO_MS, maximumAge: 5 * 60 * 1000 },
+      // Alta precisão: no celular usa o GPS. Sem posição guardada de antes (podia ser de outro lugar).
+      { enableHighAccuracy: true, timeout: ESPERA_LOCALIZACAO_MS, maximumAge: 0 },
     );
   }
 
@@ -236,6 +248,13 @@ export function BuscadorPontos({ pontos }: { pontos: Ponto[] }) {
         {localizacao.estado === "erro" && (
           <p className={styles.erroLocalizacao}>Sem a localização, escolha sua cidade ou busque pelo bairro.</p>
         )}
+        {localizacao.estado === "ok" && localizacao.precisaoM > PRECISAO_ACEITAVEL_M && (
+          <p className={styles.erroLocalizacao}>
+            Seu aparelho passou uma localização aproximada (pode errar em até{" "}
+            {formatarPrecisao(localizacao.precisaoM)}). No celular, com o GPS ligado, fica mais certinho. Se
+            preferir, busque pelo seu bairro.
+          </p>
+        )}
       </div>
 
       <div ref={abasRef} className={styles.abas} role="tablist" aria-label="Ver os pontos em">
@@ -297,6 +316,7 @@ export function BuscadorPontos({ pontos }: { pontos: Ponto[] }) {
             foco={foco}
             onSelecionar={selecionarDoMapa}
             voce={localizacao.estado === "ok" ? localizacao.coords : null}
+            precisaoVoce={localizacao.estado === "ok" ? localizacao.precisaoM : undefined}
           />
         </div>
       </div>

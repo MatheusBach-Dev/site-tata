@@ -9,7 +9,7 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
 
 import L from "leaflet";
 import { useEffect, useRef } from "react";
-import { CircleMarker, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } from "react-leaflet";
+import { Circle, CircleMarker, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import { distanciaKm, linkComoChegar, linkVerNoMaps, type Coordenada } from "@/lib/mapa";
 import styles from "./Mapa.module.css";
@@ -40,6 +40,8 @@ export type PropsMapa = {
   foco?: FocoMapa | null;
   onSelecionar?: (id: string) => void;
   voce?: Coordenada | null;
+  /** Margem de erro da localização, em metros: vira um círculo claro em volta do "você está aqui". */
+  precisaoVoce?: number;
   className?: string;
   /** Texto lido pelos leitores de tela */
   rotulo: string;
@@ -158,7 +160,16 @@ function FocarPino({
   return null;
 }
 
-export default function Mapa({ pinos, loja, foco, onSelecionar, voce, className, rotulo }: PropsMapa) {
+export default function Mapa({
+  pinos,
+  loja,
+  foco,
+  onSelecionar,
+  voce,
+  precisaoVoce,
+  className,
+  rotulo,
+}: PropsMapa) {
   const marcadores = useRef(new Map<string, L.Marker>());
   const grupo = useRef<L.MarkerClusterGroup | null>(null);
   const centro: [number, number] = loja?.posicao ?? pinos[0]?.posicao ?? CENTRO_PADRAO;
@@ -218,8 +229,17 @@ export default function Mapa({ pinos, loja, foco, onSelecionar, voce, className,
             {balao(loja)}
           </Marker>
         )}
+        {voce && precisaoVoce !== undefined && precisaoVoce > 30 && (
+          <Circle
+            center={[voce.lat, voce.lng]}
+            radius={precisaoVoce}
+            interactive={false}
+            className={styles.voceArea}
+          />
+        )}
         {voce && (
-          <CircleMarker center={[voce.lat, voce.lng]} radius={9} pathOptions={{ className: styles.voce }}>
+          // className direto (e não em pathOptions): o react-leaflet só repassa a classe ao criar o círculo.
+          <CircleMarker center={[voce.lat, voce.lng]} radius={9} className={styles.voce}>
             <Tooltip direction="top">Você está aqui</Tooltip>
           </CircleMarker>
         )}
