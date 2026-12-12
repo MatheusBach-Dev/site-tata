@@ -12,12 +12,11 @@ import { Logo } from "./Logo";
 import { IconWhatsApp, IconX } from "./icons";
 import styles from "./WhatsAppFlutuante.module.css";
 
-// Assuntos do chat. Para mudar, trocar ou tirar um assunto, é só mexer aqui.
+// Assuntos do chat. Todos abrem o WhatsApp (é o botão do WhatsApp, a pessoa espera isso).
+// O que o site já resolve sozinho (cardápio, pontos de revenda, seja revendedor) fica fora daqui.
+// Para mudar, trocar ou tirar um assunto, é só mexer aqui.
 const assuntos = [
   { emoji: "🍦", texto: "Fazer um pedido", mensagem: mensagens.pedido },
-  { emoji: "📋", texto: "Receber o cardápio com preços", mensagem: mensagens.cardapio },
-  { emoji: "📍", texto: "Achar um ponto perto de mim", mensagem: mensagens.pontoMaisPerto },
-  { emoji: "🧊", texto: "Quero ser revendedor", mensagem: mensagens.revendedor },
   { emoji: "💬", texto: "Falar com a Tatá", mensagem: mensagens.conversar },
 ];
 
@@ -57,7 +56,7 @@ export function WhatsAppFlutuante() {
         aria-label={aberto ? "Fechar conversa com a Tatá" : "Conversar com a Tatá pelo WhatsApp"}
       >
         <span className={styles.icone}>
-          <IconWhatsApp size={30} />
+          <IconWhatsApp size={26} />
         </span>
         <span className={styles.texto}>
           <small>Fale com a Tatá</small>
