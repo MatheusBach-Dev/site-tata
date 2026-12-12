@@ -13,10 +13,12 @@ import { IconWhatsApp, IconX } from "./icons";
 import styles from "./WhatsAppFlutuante.module.css";
 
 // Assuntos do chat. Todos abrem o WhatsApp (é o botão do WhatsApp, a pessoa espera isso).
-// O que o site já resolve sozinho (cardápio, pontos de revenda, seja revendedor) fica fora daqui.
+// O que o site já resolve sozinho (cardápio, pontos de revenda) fica fora daqui.
+// Revendedor fica: a conversa com quem quer revender acontece mesmo é no WhatsApp.
 // Para mudar, trocar ou tirar um assunto, é só mexer aqui.
 const assuntos = [
   { emoji: "🍦", texto: "Fazer um pedido", mensagem: mensagens.pedido },
+  { emoji: "🧊", texto: "Quero ser revendedor", mensagem: mensagens.revendedor },
   { emoji: "💬", texto: "Falar com a Tatá", mensagem: mensagens.conversar },
 ];
 

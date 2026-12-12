@@ -13,7 +13,6 @@ export const mensagens = {
     `Oi, Tatá! Vim pelo site e quero pedir: 1x ${nome}${linha ? ` (${linha})` : ""}. Vou retirar na loja!`,
   duvida: "Oi, Tatá! Vim pelo site e queria tirar uma dúvida sobre os sabores.",
   pontoMaisPerto: "Oi, Tatá! Vim pelo site e queria saber qual o ponto de revenda mais perto de mim.",
-  revendedor:
-    "Oi, Tatá! Vim pelo site e quero saber como ter o freezer da Tatá no meu negócio (ser revendedor).",
+  revendedor: "Oi, Tatá! Vim pelo site e quero ser revendedor. Pode me explicar como funciona?",
   conversar: "Oi, Tatá! Vim pelo site e queria falar com você.",
 };
