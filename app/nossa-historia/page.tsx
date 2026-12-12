@@ -61,19 +61,42 @@ export default function NossaHistoria() {
 
           <div className={styles.texto}>
             <p className={styles.chamada}>conheça a Tatá</p>
-            <h1 className={styles.titulo}>De doces na escola à dona do próprio negócio</h1>
+            <h1 className={styles.titulo}>
+              De doces na escola à dona do próprio negócio
+            </h1>
             <p>
-              A Tatá começou cedo: ainda menina, vendia doces na escola. De menina sonhadora virou
-              mulher empreendedora, e hoje a Gostosuras da Tatá leva chup chup gourmet para toda
-              Contagem e região.
+              Eu tinha 15 anos quando comecei a vender docinhos na escola com um
+              sonho: tirar minha mãe da faxina. Naquela época, uma diária dela
+              rendia R$ 80. Um dia, vendi R$ 120 em doces na escola. Guardo esse
+              dia na memória porque foi quando eu vi que aquele sonho podia
+              virar realidade. E virou. Minha mãe deixou a faxina e nós duas
+              passamos a trabalhar juntas fazendo doces.
+            </p>
+            <p>
+              Quando a escola proibiu as vendas, começamos a vender na porta de
+              uma escola particular atrás da nossa casa. Primeiro veio um
+              carrinho, depois outro. Cada uma com o seu, a gente sustentava
+              nossa casa com os doces que vendia ali.
+            </p>
+            <p>
+              Aí veio a pandemia e as escolas fecharam. Eu perguntei: “Mãe, e
+              agora?” E ela, que sempre arrumava um jeito, me disse: “Vai vender
+              chup-chup naquele bairro cheio de empresas.” Peguei uma caixa
+              térmica e fui. Vendi tanto chup-chup que aquele conselho da minha
+              mãe acabou dando um novo rumo à nossa história.
             </p>
             <p className={styles.destaque}>
-              São 15 anos de sonhos e um propósito que a escolheu há muito tempo: adoçar vidas.
+              Depois de anos vendendo na rua, inaugurei a loja da Gostosuras da
+              Tatá Gourmet, em Contagem, no dia 9 de março de 2024. Hoje temos
+              loja, fábrica e pontos de revenda. E, de vez em quando, ainda saio
+              pra vender na rua. Tenho muito orgulho de voltar pra lá, porque
+              foi ali, com uma caixa térmica na mão e um conselho da minha mãe
+              na cabeça, que tudo isso começou a tomar forma.
             </p>
             <blockquote className={styles.citacao}>
               <p>
-                “Mais que vender doces, eu espalho amor, felicidade e muitas emoções em um saquinho
-                só!”
+                “Mais que vender doces, eu espalho amor, felicidade e muitas
+                emoções em um saquinho só!”
               </p>
               <cite>— Tatá</cite>
             </blockquote>
@@ -88,7 +111,8 @@ export default function NossaHistoria() {
               <p className={styles.chamada}>siga a gente</p>
               <h2 className={styles.instaTitulo}>{loja.instagram}</h2>
               <p className={styles.instaTexto}>
-                11,5 mil pessoas já acompanham as novidades, os lançamentos e as promoções.
+                11,5 mil pessoas já acompanham as novidades, os lançamentos e as
+                promoções.
               </p>
             </div>
             <a

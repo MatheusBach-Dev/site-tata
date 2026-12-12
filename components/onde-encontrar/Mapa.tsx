@@ -178,7 +178,8 @@ export default function Mapa({ pinos, loja, foco, onSelecionar, voce, className,
 
   return (
     <div className={`${styles.regiao} ${className ?? ""}`} role="region" aria-label={rotulo}>
-      <MapContainer center={centro} zoom={13} scrollWheelZoom={false} className={styles.mapa}>
+      {/* A rodinha do mouse dá zoom no mapa (no celular nada muda: lá é com os dedos) */}
+      <MapContainer center={centro} zoom={13} scrollWheelZoom className={styles.mapa}>
         <TileLayer url={MAPA_BASE.url} attribution={MAPA_BASE.atribuicao} />
         <MarkerClusterGroup ref={grupo} chunkedLoading showCoverageOnHover={false}>
           {pinos.map((p) => (

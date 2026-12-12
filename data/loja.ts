@@ -15,9 +15,7 @@ export const loja = {
   // Deixar "" esconde o botão.
   ifoodUrl:
     "https://www.ifood.com.br/delivery/contagem-mg/gostosuras-da-tata-monte-castelo/9048260d-8f48-4e21-8c25-ae15efe9edc4",
-  // 99Food: ainda sem o link da loja, então o botão fica escondido.
-  // Para pegar: no app 99, abrir a loja da Tatá → compartilhar → copiar link, e colar aqui.
-  noveNoveFoodUrl: "",
+  noveNoveFoodUrl: "https://oia.99app.com/dlp9/V9ID6k?area=BR",
 
   instagram: "@gostosurasda_tata",
   instagramUrl: "https://www.instagram.com/gostosurasda_tata/",

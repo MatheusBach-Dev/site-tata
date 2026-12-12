@@ -78,6 +78,19 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
+.autor {
+  color: var(--branco);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.autor:hover {
+  color: var(--amarelo);
+  text-decoration-color: var(--amarelo);
+}
+
 @media (max-width: 900px) {
   .colunas {
     grid-template-columns: 1fr 1fr;

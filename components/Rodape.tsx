@@ -59,7 +59,17 @@ export function Rodape() {
 
       <div className={`container ${styles.creditos}`}>
         <span>© 2026 {loja.nome} • Todos os direitos reservados</span>
-        <span>Site desenvolvido por Matheus</span>
+        <span>
+          Site desenvolvido por{" "}
+          <a
+            href="https://matheusbach-dev.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.autor}
+          >
+            Matheus Bach
+          </a>
+        </span>
       </div>
     </footer>
   );

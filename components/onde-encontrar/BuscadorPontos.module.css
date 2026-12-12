@@ -142,12 +142,14 @@
   display: none;
 }
 
-/* Lista à esquerda e mapa à direita */
+/* Lista à esquerda e mapa à direita.
+   Altura: ocupa a tela toda abaixo do cabeçalho fixo, para mostrar mais pontos de uma vez
+   (no mínimo 760px, no máximo 900px). */
 .resultado {
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
   gap: 20px;
-  height: 640px;
+  height: clamp(760px, calc(100vh - 110px), 900px);
 }
 
 .lista {
