@@ -131,6 +131,81 @@
   color: var(--vinho);
 }
 
+/* ---------- Onde tudo começou (fotos antigas, estilo polaroide) ---------- */
+.comeco {
+  background: var(--fundo);
+  padding: 88px 0 96px;
+}
+
+.comecoTopo {
+  max-width: 620px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.comecoTitulo {
+  margin-top: 4px;
+  font-size: clamp(30px, 3.6vw, 40px);
+  font-weight: 800;
+  color: var(--vinho);
+}
+
+.comecoTexto {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* Foto em pé (caixa térmica) menor à esquerda; foto deitada (clientes) maior à direita */
+.polaroides {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.polaroide {
+  margin: 0;
+  padding: 14px 14px 0;
+  background: var(--branco);
+  border-radius: 6px;
+  box-shadow: 0 22px 40px -22px rgba(75, 29, 35, 0.5);
+  transform: rotate(-2.5deg);
+  transition: transform 0.3s;
+}
+.polaroide:nth-child(even) {
+  transform: rotate(2deg);
+}
+.polaroide:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.polaroide figcaption {
+  padding: 14px 6px 18px;
+  font-family: var(--fonte-script);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--vinho);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroide {
+    transition: none;
+  }
+}
+
 /* ---------- Instagram ---------- */
 .insta {
   background: var(--branco);
@@ -219,6 +294,20 @@
   }
   .anos strong {
     font-size: 34px;
+  }
+  .comeco {
+    padding: 56px 0 64px;
+  }
+  .comecoTopo {
+    margin-bottom: 32px;
+  }
+  .polaroides {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 420px;
+  }
+  .polaroide figcaption {
+    font-size: 21px;
   }
   .instaTopo {
     flex-direction: column;

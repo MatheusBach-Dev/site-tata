@@ -14,6 +14,25 @@ export const metadata: Metadata = {
 // FOTO DA TATÁ: salve a foto e escreva o caminho aqui. Sem foto, aparece um coração no lugar.
 const fotoDaTata = "public/nossa-historia/tata.jpg";
 
+// FOTOS DO COMEÇO (faixa "Onde tudo começou"). Para trocar, salve em public/nossa-historia/
+// e mude o caminho aqui. Foto que não existir some da faixa; sem nenhuma, a faixa inteira some.
+const fotosDoComeco = [
+  {
+    caminho: "public/nossa-historia/comeco-caixa-termica.jpg",
+    legenda: "A caixa térmica que começou tudo",
+    alt: "Caixa térmica branca presa num carrinho de mão, na calçada",
+    largura: 900,
+    altura: 1200,
+  },
+  {
+    caminho: "public/nossa-historia/comeco-clientes.jpg",
+    legenda: "Vendendo chup-chup no bairro das empresas",
+    alt: "Tatá sorrindo ao lado da caixa térmica, com quatro clientes segurando chup-chups na rua",
+    largura: 1200,
+    altura: 900,
+  },
+];
+
 // Fotos da faixa do Instagram (6 fotos). Troque à vontade, é só o caminho.
 const fotosInstagram = [
   "public/instagram/1.jpg",
@@ -30,6 +49,9 @@ export default function NossaHistoria() {
   const instagram = fotosInstagram
     .map((c) => prepararCaminho(c, "Instagram"))
     .filter((c): c is string => Boolean(c));
+  const comeco = fotosDoComeco
+    .map((f) => ({ ...f, src: prepararCaminho(f.caminho, f.legenda) }))
+    .filter((f) => f.src);
 
   return (
     <>
@@ -103,6 +125,38 @@ export default function NossaHistoria() {
           </div>
         </div>
       </section>
+
+      {comeco.length > 0 && (
+        <section className={styles.comeco} aria-labelledby="onde-tudo-comecou">
+          <div className="container">
+            <div className={styles.comecoTopo}>
+              <p className={styles.chamada}>do álbum da Tatá</p>
+              <h2 id="onde-tudo-comecou" className={styles.comecoTitulo}>
+                Onde tudo começou
+              </h2>
+              <p className={styles.comecoTexto}>
+                Uma caixa térmica, um carrinho e um conselho de mãe. Foi assim,
+                na rua, que o chup-chup da Tatá começou a conquistar Contagem.
+              </p>
+            </div>
+
+            <div className={styles.polaroides}>
+              {comeco.map((f) => (
+                <figure key={f.caminho} className={styles.polaroide}>
+                  <Image
+                    src={f.src!}
+                    alt={f.alt}
+                    width={f.largura}
+                    height={f.altura}
+                    sizes="(max-width: 860px) 90vw, 560px"
+                  />
+                  <figcaption>{f.legenda}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className={styles.insta}>
         <div className="container">
